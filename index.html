@@ -9,247 +9,43 @@
 
 <style>
 *{box-sizing:border-box}
-
-body{
-  margin:0;
-  background:#101827;
-  color:white;
-  font-family:Arial,sans-serif;
-}
-
-.app{
-  max-width:520px;
-  margin:auto;
-  padding:22px 18px 40px;
-}
-
-.card{
-  background:#1a2638;
-  border:1px solid #35465b;
-  border-radius:18px;
-  padding:20px;
-  margin:16px 0;
-}
-
-.brand{
-  color:#f5bd4f;
-  font-weight:bold;
-  letter-spacing:2px;
-  font-size:13px;
-}
-
-h1{
-  font-size:26px;
-  line-height:1.2;
-  margin:14px 0;
-}
-
-h2{
-  color:#f5bd4f;
-  font-size:20px;
-}
-
-.sub{
-  color:#a9bbd0;
-  line-height:1.6;
-  font-size:14px;
-}
-
-input{
-  width:100%;
-  padding:14px;
-  margin:7px 0;
-  background:#101827;
-  border:1px solid #53647b;
-  border-radius:9px;
-  color:white;
-  font-size:16px;
-}
-
-button{
-  width:100%;
-  padding:15px;
-  border:0;
-  border-radius:10px;
-  background:#f5bd4f;
-  color:#101827;
-  font-weight:bold;
-  font-size:15px;
-  margin-top:10px;
-  cursor:pointer;
-  transition:transform .15s,opacity .2s;
-}
-
-button:active{
-  transform:scale(.97);
-}
-
-button.secondary{
-  background:#35465b;
-  color:white;
-}
-
-button:disabled{
-  opacity:.5;
-  cursor:not-allowed;
-}
-
-.small{
-  font-size:12px;
-  color:#a9bbd0;
-}
-
-.hidden{
-  display:none !important;
-}
-
-.stat{
-  font-size:30px;
-  font-weight:bold;
-  color:#f5bd4f;
-  text-align:center;
-}
-
-.center{
-  text-align:center;
-}
-
-.timer{
-  font-size:42px;
-  font-weight:bold;
-  color:#f5bd4f;
-  text-align:center;
-  margin:18px;
-  transition:color .3s;
-}
-
-.timer.urgent{
-  color:#ff6868;
-  animation:timerPulse .7s infinite;
-}
-
-.question{
-  font-size:21px;
-  line-height:1.5;
-  margin:15px 0;
-}
-
-.notice{
-  padding:13px;
-  background:#26364b;
-  border-radius:10px;
-  margin-top:12px;
-  line-height:1.5;
-  animation:fadeUp .35s ease both;
-}
-
-.notice.success{
-  border:1px solid #38c98b;
-  background:#183b35;
-}
-
-.notice.pending{
-  border:1px solid #f5bd4f;
-}
-
-.journey{
-  height:62px;
-  position:relative;
-  margin:20px 0 25px;
-  background:linear-gradient(
-    180deg,
-    transparent 44%,
-    #53647b 45%,
-    #53647b 56%,
-    transparent 57%
-  );
-}
-
-.journey:before{
-  content:"";
-  position:absolute;
-  left:0;
-  right:0;
-  top:50%;
-  border-top:2px dashed #f5bd4f;
-}
-
-.vehicle{
-  position:absolute;
-  left:0;
-  top:5px;
-  font-size:30px;
-  transform:translateX(-50%);
-  transition:left 1.2s cubic-bezier(.2,.8,.2,1);
-  z-index:2;
-}
-
-.vehicle.moving{
-  animation:vehicleBounce .45s ease infinite alternate;
-  filter:drop-shadow(0 0 7px #f5bd4f);
-}
-
-.route-labels{
-  display:flex;
-  justify-content:space-between;
-  color:#a9bbd0;
-  font-size:10px;
-  margin-top:5px;
-}
-
-.game-card{
-  animation:fadeUp .5s ease both;
-}
-
-.game-card.success{
-  animation:answerSuccess .55s ease;
-}
-
-.game-card.pending{
-  animation:answerPending .45s ease;
-}
-
-@keyframes fadeUp{
-  from{
-    opacity:0;
-    transform:translateY(22px) scale(.98);
-  }
-  to{
-    opacity:1;
-    transform:translateY(0) scale(1);
-  }
-}
-
-@keyframes answerSuccess{
-  0%{transform:scale(1)}
-  35%{transform:scale(1.025)}
-  100%{transform:scale(1)}
-}
-
-@keyframes answerPending{
-  0%{transform:translateX(0)}
-  25%{transform:translateX(-4px)}
-  50%{transform:translateX(4px)}
-  75%{transform:translateX(-2px)}
-  100%{transform:translateX(0)}
-}
-
-@keyframes vehicleBounce{
-  from{transform:translateX(-50%) translateY(0)}
-  to{transform:translateX(-50%) translateY(-5px)}
-}
-
-@keyframes timerPulse{
-  0%,100%{opacity:1}
-  50%{opacity:.5}
-}
-
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    animation-duration:.01ms !important;
-    transition-duration:.01ms !important;
-  }
-}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
+.app{max-width:520px;margin:auto;padding:22px 18px 40px}
+.card{background:#1a2638;border:1px solid #35465b;border-radius:18px;padding:20px;margin:16px 0}
+.brand{color:#f5bd4f;font-weight:bold;letter-spacing:2px;font-size:13px}
+h1{font-size:26px;line-height:1.2;margin:14px 0}
+h2{color:#f5bd4f;font-size:20px}
+.sub{color:#a9bbd0;line-height:1.6;font-size:14px}
+input{width:100%;padding:14px;margin:7px 0;background:#101827;border:1px solid #53647b;border-radius:9px;color:white;font-size:16px}
+button{width:100%;padding:15px;border:0;border-radius:10px;background:#f5bd4f;color:#101827;font-weight:bold;font-size:15px;margin-top:10px;cursor:pointer;transition:transform .15s,opacity .2s}
+button:active{transform:scale(.97)}
+button.secondary{background:#35465b;color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
+.small{font-size:12px;color:#a9bbd0}
+.hidden{display:none!important}
+.stat{font-size:30px;font-weight:bold;color:#f5bd4f;text-align:center}
+.center{text-align:center}
+.timer{font-size:42px;font-weight:bold;color:#f5bd4f;text-align:center;margin:18px;transition:color .3s}
+.timer.urgent{color:#ff6868;animation:timerPulse .7s infinite}
+.question{font-size:21px;line-height:1.5;margin:15px 0}
+.notice{padding:13px;background:#26364b;border-radius:10px;margin-top:12px;line-height:1.5;animation:fadeUp .35s ease both}
+.notice.success{border:1px solid #38c98b;background:#183b35}
+.notice.pending{border:1px solid #f5bd4f}
+.admin-badge{display:inline-block;background:#553d17;color:#ffd36c;border:1px solid #a77c2d;border-radius:20px;padding:7px 12px;font-size:11px;font-weight:bold;letter-spacing:1px;margin-top:12px}
+.journey{height:62px;position:relative;margin:20px 0 8px;background:linear-gradient(180deg,transparent 44%,#53647b 45%,#53647b 56%,transparent 57%)}
+.journey:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed #f5bd4f}
+.vehicle{position:absolute;left:0;top:5px;font-size:30px;transform:translateX(-50%);transition:left 1.2s cubic-bezier(.2,.8,.2,1);z-index:2}
+.vehicle.moving{animation:vehicleBounce .45s ease infinite alternate;filter:drop-shadow(0 0 7px #f5bd4f)}
+.route-labels{display:flex;justify-content:space-between;color:#a9bbd0;font-size:10px;margin:5px 0 18px}
+.game-card{animation:fadeUp .5s ease both}
+.game-card.success{animation:answerSuccess .55s ease}
+.game-card.pending{animation:answerPending .45s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes answerSuccess{0%{transform:scale(1)}35%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes answerPending{0%{transform:translateX(0)}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}100%{transform:translateX(0)}}
+@keyframes vehicleBounce{from{transform:translateX(-50%) translateY(0)}to{transform:translateX(-50%) translateY(-5px)}}
+@keyframes timerPulse{0%,100%{opacity:1}50%{opacity:.5}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 
@@ -260,23 +56,21 @@ button:disabled{
   <div class="brand">VEŽITE SE, KREĆEMO!</div>
   <h1>E DA VAS VIDIM, JUNACI!</h1>
   <p class="sub">OSAM PITANJA. JEDAN BALKAN. JEDAN CILJ.</p>
-
   <input id="email" type="email" placeholder="Email adresa">
   <input id="password" type="password" placeholder="Lozinka">
   <input id="displayName" placeholder="Ime za igru (samo za registraciju)">
-
   <button onclick="register()">REGISTRUJ SE</button>
   <button class="secondary" onclick="loginUser()">PRIJAVI SE</button>
-
   <div id="loginMessage" class="notice hidden"></div>
 </section>
 
 <main id="dashboard" class="hidden">
-
   <header class="center">
     <div class="brand">E DA VAS VIDIM, JUNACI!</div>
     <h1>NAŠE VELIKO PUTOVANJE</h1>
     <p id="welcome" class="sub"></p>
+    <div id="adminBadgeDashboard" class="admin-badge hidden">ADMINISTRATOR – TEST REŽIM</div>
+    <div id="reviewBadgeDashboard" class="admin-badge hidden">OVLAŠTENJE ZA RUČNU PROVJERU</div>
   </header>
 
   <section class="card center">
@@ -290,24 +84,21 @@ button:disabled{
 
   <section class="card">
     <h2>DANAŠNJA IGRA</h2>
-    <p class="sub">
-      Osam pitanja. Za svako pitanje imaš 30 sekundi
-      i samo jedan odgovor.
-    </p>
+    <p class="sub">Osam pitanja. Za svako pitanje imaš 30 sekundi i samo jedan odgovor.</p>
     <button onclick="startGame()">ZAPOČNI DANAŠNJU IGRU</button>
+    <p id="adminInfo" class="sub hidden">Testni pokušaji se ne računaju u stvarne rezultate i kilometražu.</p>
   </section>
 
   <button class="secondary" onclick="logout()">ODJAVI SE</button>
 </main>
 
 <section id="game" class="hidden">
-
   <div class="brand">VEŽITE SE, KREĆEMO!</div>
+  <div id="adminBadgeGame" class="admin-badge hidden">ADMIN – TEST REŽIM</div>
 
   <div class="journey">
-    <div class="vehicle" id="vehicle">🚗</div>
+    <div class="vehicle" id="vehicle">🚶</div>
   </div>
-
   <div class="route-labels">
     <span>SARAJEVO</span>
     <span>NAPREDAK KROZ PITANJA</span>
@@ -315,49 +106,29 @@ button:disabled{
   </div>
 
   <div class="card game-card" id="gameCard">
-
     <div class="small" id="questionNumber">PITANJE 1 OD 8</div>
-
     <div class="timer" id="timer">30</div>
-
     <div class="question" id="questionText"></div>
-
     <div class="small" id="category"></div>
 
-    <input id="answer" placeholder="Upiši jedan odgovor"
-      maxlength="200" autocomplete="off">
+    <input id="answer" placeholder="Upiši jedan odgovor" maxlength="200" autocomplete="off">
 
-    <button id="submitButton" onclick="submitAnswer()">
-      POŠALJI ODGOVOR
-    </button>
-
+    <button id="submitButton" onclick="submitAnswer()">POŠALJI ODGOVOR</button>
     <div id="gameMessage" class="notice hidden"></div>
 
-    <button id="nextButton" class="secondary hidden"
-      onclick="nextQuestion()">
-      SLJEDEĆE PITANJE
-    </button>
-
+    <button id="nextButton" class="secondary hidden" onclick="nextQuestion()">SLJEDEĆE PITANJE</button>
   </div>
 
-  <button class="secondary" onclick="backToDashboard()">
-    NAZAD NA POČETNI EKRAN
-  </button>
+  <button class="secondary" onclick="backToDashboard()">NAZAD NA POČETNI EKRAN</button>
 </section>
 
 </div>
 
 <script>
-const SUPABASE_URL =
-  "https://dciutzylhwvwbwcnhhei.supabase.co";
+const SUPABASE_URL = "https://dciutzylhwvwbwcnhhei.supabase.co";
+const SUPABASE_KEY = "sb_publishable_OLRQmrpZOvPek5rBuMwVew_Jd6Dr3OM";
 
-const SUPABASE_KEY =
-  "sb_publishable_OLRQmrpZOvPek5rBuMwVew_Jd6Dr3OM";
-
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser = null;
 let questions = [];
@@ -368,12 +139,13 @@ let timerInterval = null;
 let answered = false;
 let isSubmitting = false;
 let dailySetId = null;
+let isAdmin = false;
+let canReviewAnswers = false;
 
 function show(id){
   ["login","dashboard","game"].forEach(x=>{
     document.getElementById(x).classList.add("hidden");
   });
-
   document.getElementById(id).classList.remove("hidden");
 }
 
@@ -382,7 +154,6 @@ function getLocalDate(){
   const year = now.getFullYear();
   const month = String(now.getMonth()+1).padStart(2,"0");
   const day = String(now.getDate()).padStart(2,"0");
-
   return `${year}-${month}-${day}`;
 }
 
@@ -394,13 +165,9 @@ function loginMessage(message){
 
 function gameMessage(message,type=""){
   const el = document.getElementById("gameMessage");
-
   el.textContent = message;
   el.className = "notice";
-
-  if(type){
-    el.classList.add(type);
-  }
+  if(type) el.classList.add(type);
 }
 
 async function register(){
@@ -416,9 +183,7 @@ async function register(){
   const {error} = await db.auth.signUp({
     email,
     password,
-    options:{
-      data:{display_name:name}
-    }
+    options:{data:{display_name:name}}
   });
 
   if(error){
@@ -426,9 +191,7 @@ async function register(){
     return;
   }
 
-  loginMessage(
-    "Registracija je uspješna. Ako je potrebna potvrda emaila, provjeri poštu."
-  );
+  loginMessage("Registracija je uspješna. Ako je potrebna potvrda emaila, provjeri poštu.");
 }
 
 async function loginUser(){
@@ -440,10 +203,7 @@ async function loginUser(){
     return;
   }
 
-  const {error} = await db.auth.signInWithPassword({
-    email,
-    password
-  });
+  const {error} = await db.auth.signInWithPassword({email,password});
 
   if(error){
     loginMessage(error.message);
@@ -457,6 +217,8 @@ async function logout(){
   clearInterval(timerInterval);
   await db.auth.signOut();
   currentUser = null;
+  isAdmin = false;
+  canReviewAnswers = false;
   show("login");
 }
 
@@ -471,8 +233,24 @@ async function loadApp(){
   currentUser = user;
 
   document.getElementById("welcome").textContent =
-    "Dobro došao, "+
-    (user.user_metadata.display_name || user.email)+"!";
+    "Dobro došao, "+(user.user_metadata.display_name || user.email)+"!";
+
+  const {data:profile,error:profileError} = await db.from("profiles")
+    .select("is_admin,can_review_answers")
+    .eq("id",user.id)
+    .maybeSingle();
+
+  if(profileError){
+    alert("Greška pri učitavanju korisničkog profila: "+profileError.message);
+    return;
+  }
+
+  isAdmin = profile?.is_admin === true;
+  canReviewAnswers = profile?.can_review_answers === true;
+
+  document.getElementById("adminBadgeDashboard").classList.toggle("hidden",!isAdmin);
+  document.getElementById("reviewBadgeDashboard").classList.toggle("hidden",!canReviewAnswers);
+  document.getElementById("adminInfo").classList.toggle("hidden",!isAdmin);
 
   const {data,error} = await db.from("player_progress")
     .select("total_km")
@@ -486,17 +264,16 @@ async function loadApp(){
 
   const km = Number(data?.total_km || 0);
 
-  document.getElementById("totalKm").textContent =
-    km.toFixed(2);
-
+  document.getElementById("totalKm").textContent = km.toFixed(2);
   document.getElementById("remaining").textContent =
-    "Preostalo do cilja: "+
-    Math.max(0,7255-km).toFixed(2)+" km";
+    "Preostalo do cilja: "+Math.max(0,7255-km).toFixed(2)+" km";
 
   show("dashboard");
 }
 
 async function startGame(){
+  clearInterval(timerInterval);
+
   const today = getLocalDate();
 
   const {data:set,error:setError} = await db.from("daily_sets")
@@ -505,9 +282,7 @@ async function startGame(){
     .maybeSingle();
 
   if(setError || !set){
-    alert(
-      "Današnji set pitanja nije pronađen. Pokušaj ponovo kasnije."
-    );
+    alert("Današnji set pitanja nije pronađen. Pokušaj ponovo kasnije.");
     return;
   }
 
@@ -525,6 +300,8 @@ async function startGame(){
   dailySetId = set.id;
   currentIndex = 0;
 
+  document.getElementById("adminBadgeGame").classList.toggle("hidden",!isAdmin);
+
   const vehicle = document.getElementById("vehicle");
   vehicle.style.left = "0%";
   vehicle.classList.remove("moving");
@@ -538,7 +315,6 @@ function animateJourney(){
   const progress = ((currentIndex+1)/8)*100;
 
   vehicle.style.left = progress+"%";
-
   vehicle.classList.remove("moving");
   void vehicle.offsetWidth;
   vehicle.classList.add("moving");
@@ -546,7 +322,6 @@ function animateJourney(){
 
 function animateCard(type){
   const card = document.getElementById("gameCard");
-
   card.classList.remove("success","pending");
   void card.offsetWidth;
   card.classList.add(type);
@@ -571,16 +346,27 @@ async function showQuestion(){
   document.getElementById("category").textContent =
     "Kategorija: "+q.questions.category;
 
-  document.getElementById("answer").value = "";
-  document.getElementById("answer").disabled = false;
+  const answerInput = document.getElementById("answer");
+  answerInput.value = "";
+  answerInput.disabled = false;
+  answerInput.classList.remove("hidden");
 
-  document.getElementById("submitButton").disabled = false;
-  document.getElementById("submitButton").classList.remove("hidden");
+  const submitButton = document.getElementById("submitButton");
+  submitButton.disabled = false;
+  submitButton.textContent = "POŠALJI ODGOVOR";
+  submitButton.classList.remove("hidden");
 
-  document.getElementById("nextButton").classList.add("hidden");
+  const nextButton = document.getElementById("nextButton");
+  nextButton.classList.add("hidden");
+  nextButton.textContent = "SLJEDEĆE PITANJE";
+  nextButton.onclick = nextQuestion;
 
   const message = document.getElementById("gameMessage");
   message.className = "notice hidden";
+
+  const timer = document.getElementById("timer");
+  timer.textContent = "30";
+  timer.classList.remove("urgent");
 
   const card = document.getElementById("gameCard");
   card.classList.remove("success","pending");
@@ -602,17 +388,11 @@ async function showQuestion(){
 
   if(data.already_submitted){
     answered = true;
+    answerInput.disabled = true;
+    submitButton.classList.add("hidden");
 
-    document.getElementById("answer").disabled = true;
-    document.getElementById("submitButton").classList.add("hidden");
-
-    animateJourney();
-
-    gameMessage(
-      "Ovo pitanje je već predano. Ne možeš odgovarati ponovo."
-    );
-
-    document.getElementById("nextButton").classList.remove("hidden");
+    gameMessage("Ovo pitanje je već predano. Ne možeš odgovarati ponovo.");
+    nextButton.classList.remove("hidden");
     return;
   }
 
@@ -626,11 +406,7 @@ async function showQuestion(){
 function updateTimer(){
   if(!expiresAt) return;
 
-  const seconds = Math.max(
-    0,
-    Math.ceil((expiresAt-Date.now())/1000)
-  );
-
+  const seconds = Math.max(0,Math.ceil((expiresAt-Date.now())/1000));
   const timer = document.getElementById("timer");
 
   timer.textContent = seconds;
@@ -643,15 +419,9 @@ function updateTimer(){
 
     answered = true;
     document.getElementById("answer").disabled = true;
-    document.getElementById("submitButton").disabled = true;
     document.getElementById("submitButton").classList.add("hidden");
 
-    animateJourney();
-
-    gameMessage(
-      "Vrijeme je isteklo. Ovo pitanje više ne možeš odgovoriti."
-    );
-
+    gameMessage("Vrijeme je isteklo. Ovo pitanje više ne možeš odgovoriti.");
     document.getElementById("nextButton").classList.remove("hidden");
   }
 }
@@ -681,14 +451,12 @@ async function submitAnswer(){
     isSubmitting = false;
     submitButton.disabled = false;
     submitButton.textContent = "POŠALJI ODGOVOR";
-
     gameMessage("Greška pri slanju odgovora: "+error.message);
     return;
   }
 
   answered = true;
   isSubmitting = false;
-
   clearInterval(timerInterval);
 
   document.getElementById("answer").disabled = true;
@@ -696,26 +464,29 @@ async function submitAnswer(){
 
   if(data.status === "accepted"){
     animateCard("success");
+
     gameMessage(
-      "ODGOVOR JE PREPOZNAT! Bravo, junaku! Odgovor je automatski prihvaćen.",
+      isAdmin
+        ? "TEST: ODGOVOR JE PREPOZNAT I AUTOMATSKI PRIHVAĆEN. Ovaj pokušaj nije uticao na stvarne rezultate."
+        : "ODGOVOR JE PREPOZNAT! Bravo, junaku!",
       "success"
     );
   }
   else if(data.status === "pending"){
     animateCard("pending");
+
     gameMessage(
-      "Odgovor nije pronađen u bazi. Poslan je na ručnu provjeru. Ako bude prihvaćen, bit će evidentiran.",
+      isAdmin
+        ? "TEST: ODGOVOR NIJE PRONAĐEN U BAZI. Nije poslan na stvarnu moderatorsku provjeru."
+        : "Odgovor nije pronađen u bazi. Poslan je na ručnu provjeru.",
       "pending"
     );
   }
   else{
-    gameMessage(
-      data.message || "Vrijeme je isteklo."
-    );
+    gameMessage(data.message || "Vrijeme je isteklo.");
   }
 
   animateJourney();
-
   document.getElementById("nextButton").classList.remove("hidden");
 }
 
@@ -723,33 +494,51 @@ async function nextQuestion(){
   if(currentIndex < 7){
     currentIndex++;
     await showQuestion();
+    return;
   }
-  else{
-    clearInterval(timerInterval);
 
-    document.getElementById("nextButton").classList.add("hidden");
-    document.getElementById("answer").classList.add("hidden");
-    document.getElementById("submitButton").classList.add("hidden");
+  clearInterval(timerInterval);
 
-    gameMessage(
-      "ZAVRŠIO SI SVIH OSAM PITANJA! Hvala na igri, junaku! Vidimo se u sljedećem izazovu."
-    );
+  document.getElementById("questionText").textContent = "SVAKA ČAST, JUNAKU!";
+  document.getElementById("category").textContent = "Današnji izazov je završen.";
+  document.getElementById("timer").textContent = "8/8";
+  document.getElementById("timer").classList.remove("urgent");
+  document.getElementById("answer").classList.add("hidden");
+  document.getElementById("submitButton").classList.add("hidden");
 
-    document.getElementById("questionText").textContent =
-      "SVAKA ČAST, JUNAKU!";
+  gameMessage(
+    isAdmin
+      ? "ZAVRŠIO SI TESTNI KRUG! Možeš odmah ponoviti svih osam pitanja."
+      : "ZAVRŠIO SI SVIH OSAM PITANJA! Hvala na igri, junaku!"
+  );
 
-    document.getElementById("category").textContent =
-      "Današnji izazov je završen.";
+  const nextButton = document.getElementById("nextButton");
+  nextButton.classList.remove("hidden");
 
-    document.getElementById("timer").textContent = "8/8";
-    document.getElementById("timer").classList.remove("urgent");
+  if(isAdmin){
+    nextButton.textContent = "PONOVI TEST";
+    nextButton.onclick = replayTest;
+  }else{
+    nextButton.textContent = "ZAVRŠI I VRATI SE";
+    nextButton.onclick = backToDashboard;
   }
+}
+
+async function replayTest(){
+  if(!isAdmin) return;
+
+  currentIndex = 0;
+  await startGame();
 }
 
 function backToDashboard(){
   clearInterval(timerInterval);
 
   document.getElementById("answer").classList.remove("hidden");
+  document.getElementById("answer").disabled = false;
+  document.getElementById("submitButton").classList.remove("hidden");
+  document.getElementById("nextButton").classList.add("hidden");
+
   loadApp();
 }
 
@@ -757,8 +546,7 @@ db.auth.onAuthStateChange((event,session)=>{
   if(session?.user){
     currentUser = session.user;
     setTimeout(loadApp,0);
-  }
-  else if(event === "SIGNED_OUT"){
+  }else if(event === "SIGNED_OUT"){
     show("login");
   }
 });
