@@ -2,188 +2,198 @@
 <!DOCTYPE html>
 <html lang="bs">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <title>E DA VAS VIDIM, JUNACI!</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; padding: 25px 18px;
-      background: #101827; color: white;
-      font-family: Arial, sans-serif;
-      display: flex; align-items: center; justify-content: center;
-    }
-    main { width: 100%; max-width: 440px; text-align: center; }
-    h1 { color: #f5bd4f; font-size: 36px; line-height: 1.1; }
-    .sub { color: #c4cede; line-height: 1.6; margin-bottom: 28px; }
-    .panel {
-      background: #1a2638; border: 1px solid #46546a;
-      border-radius: 16px; padding: 22px; text-align: left;
-    }
-    label { display: block; margin: 15px 0 7px; color: #d5dce8; }
-    input {
-      width: 100%; padding: 14px; border-radius: 9px;
-      border: 1px solid #59677c; background: #101827;
-      color: white; font-size: 16px;
-    }
-    button {
-      width: 100%; padding: 15px; margin-top: 14px;
-      border: 0; border-radius: 10px;
-      background: #f5bd4f; color: #101827;
-      font-size: 16px; font-weight: bold;
-    }
-    button.secondary { background: #34445c; color: white; }
-    #message {
-      margin-top: 18px; padding: 12px; border-radius: 9px;
-      background: #26364b; line-height: 1.5;
-      overflow-wrap: anywhere;
-    }
-    #account { display: none; }
-    .small { font-size: 12px; color: #94a3b8; text-align: center; margin-top: 25px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>E DA VAS VIDIM, JUNACI!</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#fff;font-family:Arial,sans-serif}
+button{cursor:pointer;font-weight:bold}
+.app{max-width:520px;margin:auto;padding:22px 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.brand{font-size:12px;letter-spacing:2px;color:#f5bd4f;font-weight:bold}
+.avatar{background:#26364b;border:1px solid #53647b;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;font-size:20px}
+.hero{text-align:center;padding:12px 0 25px}
+.eyebrow{font-size:12px;letter-spacing:3px;color:#f5bd4f;font-weight:bold}
+h1{font-size:34px;line-height:1.12;margin:12px 0}
+.subtitle{color:#b9c5d6;font-size:14px;line-height:1.6}
+.card{background:#1a2638;border:1px solid #35465e;border-radius:18px;padding:20px;margin-bottom:16px}
+.route-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.route-title small{color:#aab7c9}
+.distance{text-align:center;font-size:36px;font-weight:bold;color:#f5bd4f}
+.distance small{font-size:13px;color:#c3cedd;font-weight:normal}
+.progress-track{height:10px;background:#35445a;border-radius:20px;margin:18px 0 12px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:#f5bd4f;border-radius:20px}
+.route-labels{display:flex;justify-content:space-between;font-size:12px;color:#c5cfdd}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#26364b;border-radius:13px;padding:15px}
+.stat small{display:block;color:#aebbd0;font-size:12px;margin-bottom:8px}
+.stat strong{font-size:21px}
+.section-title{font-size:18px;margin:4px 0 14px}
+.journey{display:flex;align-items:center;gap:13px}
+.journey-icon{font-size:28px}
+.journey-text strong{display:block;font-size:15px}
+.journey-text small{color:#aebbd0;line-height:1.5}
+.primary{width:100%;padding:18px;border:0;border-radius:12px;background:#f5bd4f;color:#101827;font-size:16px;margin-top:8px}
+.secondary{width:100%;padding:14px;border:1px solid #53647b;border-radius:12px;background:transparent;color:#d5dce8;margin-top:12px}
+.notice{font-size:12px;line-height:1.5;color:#9eacc0;text-align:center;margin-top:14px}
+#login{max-width:420px;margin:70px auto;padding:24px}
+#login h2{color:#f5bd4f}
+input{width:100%;padding:14px;margin:8px 0;background:#101827;border:1px solid #53647b;border-radius:9px;color:white;font-size:16px}
+#message{font-size:13px;color:#f5bd4f;line-height:1.5;margin-top:12px}
+#dashboard{display:none}
+footer{text-align:center;color:#718097;font-size:10px;letter-spacing:2px;margin-top:28px}
+</style>
 </head>
 <body>
-<main>
-  <div style="font-size:42px">🌍</div>
-  <h1>E DA VAS VIDIM,<br>JUNACI!</h1>
-  <p class="sub">
-    VEŽITE SE, KREĆEMO!<br>
-    OSAM PITANJA. JEDAN BALKAN. JEDAN CILJ.
-  </p>
 
-  <section class="panel" id="login">
-    <h2>Pridruži se putovanju</h2>
+<section id="login" class="card">
+  <div class="brand">VEŽITE SE, KREĆEMO!</div>
+  <h2>E DA VAS VIDIM, JUNACI!</h2>
+  <p class="subtitle">Osam pitanja. Jedan Balkan. Jedan cilj.</p>
+  <input id="email" type="email" placeholder="Email adresa">
+  <input id="password" type="password" placeholder="Lozinka">
+  <button class="primary" id="signin">PRIJAVI SE</button>
+  <div id="message"></div>
+</section>
 
-    <label for="name">Ime za prikaz</label>
-    <input id="name" placeholder="Kako ćemo te zvati?">
+<main id="dashboard" class="app">
+  <header class="top">
+    <div class="brand">E DA VAS VIDIM, JUNACI!</div>
+    <div class="avatar">🌍</div>
+  </header>
 
-    <label for="email">Email adresa</label>
-    <input id="email" type="email" placeholder="ime@email.com">
-
-    <label for="password">Lozinka</label>
-    <input id="password" type="password" placeholder="Najmanje 6 znakova">
-
-    <button id="register">REGISTRUJ SE</button>
-    <button class="secondary" id="signin">PRIJAVI SE</button>
-    <div id="message" role="status">Dobro došao, junaku!</div>
+  <section class="hero">
+    <div class="eyebrow">NAŠE VELIKO PUTOVANJE</div>
+    <h1>Dobro došao,<br><span id="playerName">junaku</span>!</h1>
+    <p class="subtitle">Vrijeme je da vidimo koliko znaš.<br>Svaki odgovor pomjera nas bliže cilju.</p>
   </section>
 
-  <section class="panel" id="account">
-    <h2>Dobro došao na putovanje!</h2>
-    <p id="welcome"></p>
-    <p id="progress">Tvoj put počinje u Sarajevu.</p>
-    <button class="secondary" id="logout">ODJAVI SE</button>
+  <section class="card">
+    <div class="route-title">
+      <strong>🧭 TVOJA RUTA</strong>
+      <small>Putovanje #001</small>
+    </div>
+    <div class="distance"><span id="totalKm">0</span> <small>km pređeno</small></div>
+    <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+    <div class="route-labels">
+      <span>📍 Sarajevo</span>
+      <span>New Jersey 🏁</span>
+    </div>
+    <p class="notice" id="progressText">Na početku smo naše avanture!</p>
   </section>
 
-  <p class="small">SARAJEVO – NEW JERSEY · 7.255 KM</p>
+  <div class="stats">
+    <div class="stat">
+      <small>PREOSTALO DO CILJA</small>
+      <strong id="remainingKm">7.255 km</strong>
+    </div>
+    <div class="stat">
+      <small>PREĐENI DIO RUTE</small>
+      <strong id="percent">0%</strong>
+    </div>
+  </div>
+
+  <section class="card" style="margin-top:16px">
+    <h3 class="section-title">📍 Gdje smo sada?</h3>
+    <div class="journey">
+      <div class="journey-icon">🚶</div>
+      <div class="journey-text">
+        <strong id="currentLocation">Sarajevo, Bosna i Hercegovina</strong>
+        <small>Ovdje počinje naše zajedničko putovanje.</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3 class="section-title">🎯 Današnji izazov</h3>
+    <div class="stats">
+      <div class="stat"><small>PITANJA DNEVNO</small><strong>8</strong></div>
+      <div class="stat"><small>VRIJEME PO PITANJU</small><strong>30 sek.</strong></div>
+    </div>
+    <button class="primary" id="startGame">ZAPOČNI DANAŠNJU IGRU</button>
+    <p class="notice" id="gameNotice">Pripremamo tvoju prvu avanturu. Uskoro počinjemo!</p>
+  </section>
+
+  <button class="secondary" id="logout">ODJAVI SE</button>
+  <footer>7.255 KM · SARAJEVO – NEW JERSEY</footer>
 </main>
 
 <script>
-  const SUPABASE_URL = "https://dciutzylhwvwbwcnhhei.supabase.co";
+const SUPABASE_URL="https://dciutzylhwvwbwcnhhei.supabase.co";
+const SUPABASE_KEY="sb_publishable_OLRQmrpZOvPek5rBuMwVew_Jd6Dr3OM";
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const login=document.getElementById("login");
+const dashboard=document.getElementById("dashboard");
+const message=document.getElementById("message");
+const ROUTE_KM=7255;
 
-  // OVDJE UNESI SVOJ SUPABASE PUBLISHABLE KEY
-  const SUPABASE_KEY = "sb_publishable_OLRQmrpZOvPek5rBuMwVew_Jd6Dr3OM";
+function showError(text){message.textContent=text}
 
-  const client = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
+async function showDashboard(user){
+  login.style.display="none";
+  dashboard.style.display="block";
 
-  const message = document.getElementById("message");
-  const loginPanel = document.getElementById("login");
-  const accountPanel = document.getElementById("account");
+  const {data:profile}=await client.from("profiles")
+    .select("display_name").eq("id",user.id).maybeSingle();
 
-  function showMessage(text) {
-    message.textContent = text;
+  document.getElementById("playerName").textContent=
+    profile?.display_name || "junaku";
+
+  const {data:progress,error}=await client.from("player_progress")
+    .select("total_km").eq("player_id",user.id).maybeSingle();
+
+  if(error){
+    document.getElementById("progressText").textContent=
+      "Napredak trenutno nije dostupan.";
+    return;
   }
 
-  async function showAccount(user) {
-    loginPanel.style.display = "none";
-    accountPanel.style.display = "block";
+  const km=Math.max(0,Number(progress?.total_km||0));
+  const remaining=Math.max(0,ROUTE_KM-km);
+  const percent=Math.min(100,km/ROUTE_KM*100);
 
-    const { data } = await client
-      .from("profiles")
-      .select("display_name")
-      .eq("id", user.id)
-      .maybeSingle();
+  document.getElementById("totalKm").textContent=km.toFixed(2);
+  document.getElementById("remainingKm").textContent=
+    remaining.toLocaleString("bs-BA",{maximumFractionDigits:2})+" km";
+  document.getElementById("percent").textContent=percent.toFixed(2)+"%";
+  document.getElementById("progressBar").style.width=percent+"%";
+  document.getElementById("progressText").textContent=
+    km===0 ? "Na početku smo naše avanture!" :
+    "Već smo prešli "+km.toFixed(2)+" kilometara!";
+}
 
-    document.getElementById("welcome").textContent =
-      "Zdravo, " + (data?.display_name || user.email) + "!";
+async function checkSession(){
+  const {data}=await client.auth.getSession();
+  if(data.session) await showDashboard(data.session.user);
+}
 
-    document.getElementById("progress").textContent =
-      "Tvoja avantura počinje u Sarajevu. Sretno!";
-  }
+document.getElementById("signin").onclick=async()=>{
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+  if(!email||!password){showError("Unesi email i lozinku.");return}
+  showError("Prijava u toku...");
+  const {data,error}=await client.auth.signInWithPassword({email,password});
+  if(error){showError("Greška: "+error.message);return}
+  await showDashboard(data.user);
+};
 
-  async function checkSession() {
-    const { data } = await client.auth.getSession();
-    if (data.session) await showAccount(data.session.user);
-  }
+document.getElementById("logout").onclick=async()=>{
+  await client.auth.signOut();
+  dashboard.style.display="none";
+  login.style.display="block";
+  document.getElementById("password").value="";
+  showError("Uspješno si se odjavio.");
+};
 
-  document.getElementById("register").onclick = async () => {
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
+document.getElementById("startGame").onclick=()=>{
+  document.getElementById("gameNotice").textContent=
+    "Dnevna igra se priprema. Uskoro ćemo krenuti!";
+};
 
-    if (!name || !email || password.length < 6) {
-      showMessage("Unesi ime, ispravan email i lozinku od najmanje 6 znakova.");
-      return;
-    }
-
-    showMessage("Registracija je u toku...");
-
-    const { data, error } = await client.auth.signUp({
-      email,
-      password,
-      options: {
-        data: { display_name: name }
-      }
-    });
-
-    if (error) {
-      showMessage("Greška: " + error.message);
-      return;
-    }
-
-    if (data.session) {
-      await showAccount(data.user);
-    } else {
-      showMessage("Registracija je zaprimljena! Provjeri email i potvrdi registraciju, ako se to zatraži.");
-    }
-  };
-
-  document.getElementById("signin").onclick = async () => {
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-
-    if (!email || !password) {
-      showMessage("Unesi email i lozinku.");
-      return;
-    }
-
-    showMessage("Prijava je u toku...");
-
-    const { data, error } = await client.auth.signInWithPassword({
-      email, password
-    });
-
-    if (error) {
-      showMessage("Greška: " + error.message);
-      return;
-    }
-
-    await showAccount(data.user);
-  };
-
-  document.getElementById("logout").onclick = async () => {
-    await client.auth.signOut();
-    accountPanel.style.display = "none";
-    loginPanel.style.display = "block";
-    showMessage("Uspješno si se odjavio.");
-  };
-
-  checkSession();
+checkSession();
 </script>
 </body>
 </html>
