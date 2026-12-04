@@ -25,21 +25,34 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .hidden{display:none!important}
 .stat{font-size:30px;font-weight:bold;color:#f5bd4f;text-align:center}
 .center{text-align:center}
-.timer{font-size:42px;font-weight:bold;color:#f5bd4f;text-align:center;margin:18px;transition:color .3s}
+.timer{font-size:42px;font-weight:bold;color:#f5bd4f;text-align:center;margin:18px}
 .timer.urgent{color:#ff6868;animation:timerPulse .7s infinite}
 .question{font-size:21px;line-height:1.5;margin:15px 0}
 .notice{padding:13px;background:#26364b;border-radius:10px;margin-top:12px;line-height:1.5;animation:fadeUp .35s ease both}
 .notice.success{border:1px solid #38c98b;background:#183b35}
 .notice.pending{border:1px solid #f5bd4f}
 .admin-badge{display:inline-block;background:#553d17;color:#ffd36c;border:1px solid #a77c2d;border-radius:20px;padding:7px 12px;font-size:11px;font-weight:bold;letter-spacing:1px;margin-top:12px}
-.journey{height:62px;position:relative;margin:20px 0 8px;background:linear-gradient(180deg,transparent 44%,#53647b 45%,#53647b 56%,transparent 57%)}
+.journey{height:76px;position:relative;margin:18px 0 8px;background:linear-gradient(180deg,transparent 44%,#53647b 45%,#53647b 56%,transparent 57%)}
 .journey:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed #f5bd4f}
-.vehicle{position:absolute;left:0;top:5px;font-size:30px;transform:translateX(-50%);transition:left 1.2s cubic-bezier(.2,.8,.2,1);z-index:2}
-.vehicle.moving{animation:vehicleBounce .45s ease infinite alternate;filter:drop-shadow(0 0 7px #f5bd4f)}
+.vehicle{position:absolute;left:0;top:5px;font-size:34px;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 0 5px #f5bd4f)}
+.vehicle.moving{animation:vehicleBounce .3s ease infinite alternate}
+.vehicle.walk{animation-duration:1s}
+.vehicle.bicycle{animation-duration:.7s}
+.vehicle.car{animation-duration:.45s}
+.vehicle.train{animation-duration:.3s}
+.vehicle.high_speed_train{animation-duration:.2s}
+.vehicle.airplane{animation-duration:.12s}
 .route-labels{display:flex;justify-content:space-between;color:#a9bbd0;font-size:10px;margin:5px 0 18px}
+.progress-track{height:8px;background:#35465b;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress-fill{height:100%;width:0;background:#f5bd4f;border-radius:20px;transition:width 1.2s ease}
 .game-card{animation:fadeUp .5s ease both}
 .game-card.success{animation:answerSuccess .55s ease}
 .game-card.pending{animation:answerPending .45s ease}
+.vehicle.walk{filter:drop-shadow(0 0 3px #f5bd4f)}
+.vehicle.bicycle{filter:drop-shadow(0 0 5px #8bd7ff)}
+.vehicle.car{filter:drop-shadow(0 0 7px #f5bd4f)}
+.vehicle.train,.vehicle.high_speed_train{filter:drop-shadow(0 0 9px #8bd7ff)}
+.vehicle.airplane{filter:drop-shadow(0 0 12px #f5bd4f)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes answerSuccess{0%{transform:scale(1)}35%{transform:scale(1.025)}100%{transform:scale(1)}}
 @keyframes answerPending{0%{transform:translateX(0)}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}100%{transform:translateX(0)}}
@@ -76,8 +89,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <section class="card center">
     <div class="small">TVOJA RUTA</div>
     <h2>SARAJEVO → NEW JERSEY</h2>
-    <div class="stat" id="totalKm">0</div>
+    <div class="stat" id="totalKm">0.000</div>
     <div class="small">kilometara pređeno</div>
+    <div class="progress-track">
+      <div class="progress-fill" id="dashboardProgress"></div>
+    </div>
     <p id="remaining" class="sub"></p>
     <div class="notice">Cilj putovanja: 7.255 km</div>
   </section>
@@ -86,7 +102,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <h2>DANAŠNJA IGRA</h2>
     <p class="sub">Osam pitanja. Za svako pitanje imaš 30 sekundi i samo jedan odgovor.</p>
     <button onclick="startGame()">ZAPOČNI DANAŠNJU IGRU</button>
-    <p id="adminInfo" class="sub hidden">Testni pokušaji se ne računaju u stvarne rezultate i kilometražu.</p>
+    <p id="adminInfo" class="sub hidden">Testni pokušaji ne utiču na stvarne rezultate i kilometražu.</p>
   </section>
 
   <button class="secondary" onclick="logout()">ODJAVI SE</button>
@@ -96,14 +112,21 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <div class="brand">VEŽITE SE, KREĆEMO!</div>
   <div id="adminBadgeGame" class="admin-badge hidden">ADMIN – TEST REŽIM</div>
 
-  <div class="journey">
-    <div class="vehicle" id="vehicle">🚶</div>
-  </div>
-  <div class="route-labels">
-    <span>SARAJEVO</span>
-    <span>NAPREDAK KROZ PITANJA</span>
-    <span>NEW JERSEY</span>
-  </div>
+  <section class="card center">
+    <div class="small">NAPREDAK NA PUTOVANJU</div>
+    <div class="stat" id="gameTotalKm">0.000 km</div>
+    <div class="journey">
+      <div class="vehicle" id="vehicle">🚶</div>
+    </div>
+    <div class="route-labels">
+      <span>SARAJEVO</span>
+      <span>NEW JERSEY</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="gameProgress"></div>
+    </div>
+    <div class="small" id="vehicleName">Pješke</div>
+  </section>
 
   <div class="card game-card" id="gameCard">
     <div class="small" id="questionNumber">PITANJE 1 OD 8</div>
@@ -115,6 +138,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
     <button id="submitButton" onclick="submitAnswer()">POŠALJI ODGOVOR</button>
     <div id="gameMessage" class="notice hidden"></div>
+    <div id="kmResult" class="notice hidden"></div>
 
     <button id="nextButton" class="secondary hidden" onclick="nextQuestion()">SLJEDEĆE PITANJE</button>
   </div>
@@ -127,8 +151,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <script>
 const SUPABASE_URL = "https://dciutzylhwvwbwcnhhei.supabase.co";
 const SUPABASE_KEY = "sb_publishable_OLRQmrpZOvPek5rBuMwVew_Jd6Dr3OM";
-
 const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const ROUTE_KM = 7255;
 
 let currentUser = null;
 let questions = [];
@@ -141,6 +166,18 @@ let isSubmitting = false;
 let dailySetId = null;
 let isAdmin = false;
 let canReviewAnswers = false;
+let actualKm = 0;
+let testKm = 0;
+let currentKm = 0;
+
+const vehicleData = {
+  walk: {emoji:"🚶",name:"Pješke",duration:2200},
+  bicycle: {emoji:"🚴",name:"Bicikl",duration:1800},
+  car: {emoji:"🚗",name:"Automobil",duration:1400},
+  train: {emoji:"🚆",name:"Voz",duration:1100},
+  high_speed_train: {emoji:"🚄",name:"Brzi voz",duration:800},
+  airplane: {emoji:"✈️",name:"Avion",duration:550}
+};
 
 function show(id){
   ["login","dashboard","game"].forEach(x=>{
@@ -151,10 +188,7 @@ function show(id){
 
 function getLocalDate(){
   const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth()+1).padStart(2,"0");
-  const day = String(now.getDate()).padStart(2,"0");
-  return `${year}-${month}-${day}`;
+  return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
 }
 
 function loginMessage(message){
@@ -168,6 +202,13 @@ function gameMessage(message,type=""){
   el.textContent = message;
   el.className = "notice";
   if(type) el.classList.add(type);
+}
+
+function showKmResult(km,vehicle){
+  const el = document.getElementById("kmResult");
+  el.classList.remove("hidden");
+  el.className = "notice success";
+  el.textContent = `Osvojio si ${Number(km).toFixed(3)} km! Prevozno sredstvo: ${vehicleData[vehicle]?.name || "Pješke"}.`;
 }
 
 async function register(){
@@ -241,7 +282,7 @@ async function loadApp(){
     .maybeSingle();
 
   if(profileError){
-    alert("Greška pri učitavanju korisničkog profila: "+profileError.message);
+    alert("Greška pri učitavanju profila: "+profileError.message);
     return;
   }
 
@@ -258,17 +299,52 @@ async function loadApp(){
     .maybeSingle();
 
   if(error){
-    alert("Greška pri učitavanju napretka: "+error.message);
+    alert("Greška pri učitavanju kilometraže: "+error.message);
     return;
   }
 
-  const km = Number(data?.total_km || 0);
+  actualKm = Number(data?.total_km || 0);
 
-  document.getElementById("totalKm").textContent = km.toFixed(2);
+  document.getElementById("totalKm").textContent = actualKm.toFixed(3);
   document.getElementById("remaining").textContent =
-    "Preostalo do cilja: "+Math.max(0,7255-km).toFixed(2)+" km";
+    "Preostalo do cilja: "+Math.max(0,ROUTE_KM-actualKm).toFixed(3)+" km";
+
+  document.getElementById("dashboardProgress").style.width =
+    Math.min(100,(actualKm/ROUTE_KM)*100)+"%";
 
   show("dashboard");
+}
+
+function updateJourneyDisplay(vehicleKey,animate=false){
+  const vehicleInfo = vehicleData[vehicleKey] || vehicleData.walk;
+  const vehicle = document.getElementById("vehicle");
+
+  currentKm = isAdmin ? testKm : actualKm;
+
+  document.getElementById("gameTotalKm").textContent =
+    currentKm.toFixed(3)+" km";
+
+  const percentage = Math.min(100,(currentKm/ROUTE_KM)*100);
+
+  document.getElementById("gameProgress").style.width = percentage+"%";
+  vehicle.textContent = vehicleInfo.emoji;
+  document.getElementById("vehicleName").textContent = vehicleInfo.name;
+
+  vehicle.className = "vehicle "+vehicleKey;
+  vehicle.style.transition = `left ${vehicleInfo.duration}ms cubic-bezier(.2,.8,.2,1)`;
+
+  if(animate){
+    vehicle.classList.add("moving");
+  }else{
+    vehicle.style.left = percentage+"%";
+  }
+
+  if(animate){
+    requestAnimationFrame(()=>{
+      vehicle.style.left = percentage+"%";
+    });
+    setTimeout(()=>vehicle.classList.remove("moving"),vehicleInfo.duration);
+  }
 }
 
 async function startGame(){
@@ -282,7 +358,7 @@ async function startGame(){
     .maybeSingle();
 
   if(setError || !set){
-    alert("Današnji set pitanja nije pronađen. Pokušaj ponovo kasnije.");
+    alert("Današnji set pitanja nije pronađen.");
     return;
   }
 
@@ -299,32 +375,13 @@ async function startGame(){
   questions = data;
   dailySetId = set.id;
   currentIndex = 0;
+  testKm = 0;
 
   document.getElementById("adminBadgeGame").classList.toggle("hidden",!isAdmin);
 
-  const vehicle = document.getElementById("vehicle");
-  vehicle.style.left = "0%";
-  vehicle.classList.remove("moving");
-
   show("game");
+  updateJourneyDisplay("walk",false);
   await showQuestion();
-}
-
-function animateJourney(){
-  const vehicle = document.getElementById("vehicle");
-  const progress = ((currentIndex+1)/8)*100;
-
-  vehicle.style.left = progress+"%";
-  vehicle.classList.remove("moving");
-  void vehicle.offsetWidth;
-  vehicle.classList.add("moving");
-}
-
-function animateCard(type){
-  const card = document.getElementById("gameCard");
-  card.classList.remove("success","pending");
-  void card.offsetWidth;
-  card.classList.add(type);
 }
 
 async function showQuestion(){
@@ -361,20 +418,12 @@ async function showQuestion(){
   nextButton.textContent = "SLJEDEĆE PITANJE";
   nextButton.onclick = nextQuestion;
 
-  const message = document.getElementById("gameMessage");
-  message.className = "notice hidden";
+  document.getElementById("gameMessage").className = "notice hidden";
+  document.getElementById("kmResult").className = "notice hidden";
 
   const timer = document.getElementById("timer");
   timer.textContent = "30";
   timer.classList.remove("urgent");
-
-  const card = document.getElementById("gameCard");
-  card.classList.remove("success","pending");
-  void card.offsetWidth;
-
-  const vehicle = document.getElementById("vehicle");
-  vehicle.classList.remove("moving");
-  vehicle.style.left = (currentIndex/8*100)+"%";
 
   const {data,error} = await db.rpc("start_question",{
     p_daily_set_id:dailySetId,
@@ -390,7 +439,6 @@ async function showQuestion(){
     answered = true;
     answerInput.disabled = true;
     submitButton.classList.add("hidden");
-
     gameMessage("Ovo pitanje je već predano. Ne možeš odgovarati ponovo.");
     nextButton.classList.remove("hidden");
     return;
@@ -462,31 +510,43 @@ async function submitAnswer(){
   document.getElementById("answer").disabled = true;
   submitButton.classList.add("hidden");
 
-  if(data.status === "accepted"){
-    animateCard("success");
+  const status = data.status;
+  const km = Number(data.awarded_km || 0);
+  const vehicle = data.vehicle || "walk";
 
-    gameMessage(
-      isAdmin
-        ? "TEST: ODGOVOR JE PREPOZNAT I AUTOMATSKI PRIHVAĆEN. Ovaj pokušaj nije uticao na stvarne rezultate."
-        : "ODGOVOR JE PREPOZNAT! Bravo, junaku!",
-      "success"
-    );
+  if(status === "accepted"){
+    if(isAdmin){
+      testKm += km;
+      gameMessage(
+        "TEST: ODGOVOR JE PRIHVAĆEN. Testni kilometri ne ulaze u stvarni rezultat.",
+        "success"
+      );
+    }else{
+      actualKm += km;
+      gameMessage("ODGOVOR JE PRIHVAĆEN! Bravo, junaku!", "success");
+    }
+
+    showKmResult(km,vehicle);
+    updateJourneyDisplay(vehicle,true);
+
+    if(!isAdmin){
+      document.getElementById("remaining").textContent =
+        "Preostalo do cilja: "+Math.max(0,ROUTE_KM-actualKm).toFixed(3)+" km";
+    }
   }
-  else if(data.status === "pending"){
-    animateCard("pending");
-
+  else if(status === "pending"){
     gameMessage(
       isAdmin
         ? "TEST: ODGOVOR NIJE PRONAĐEN U BAZI. Nije poslan na stvarnu moderatorsku provjeru."
         : "Odgovor nije pronađen u bazi. Poslan je na ručnu provjeru.",
       "pending"
     );
+    updateJourneyDisplay("walk",false);
   }
   else{
     gameMessage(data.message || "Vrijeme je isteklo.");
   }
 
-  animateJourney();
   document.getElementById("nextButton").classList.remove("hidden");
 }
 
@@ -508,7 +568,7 @@ async function nextQuestion(){
 
   gameMessage(
     isAdmin
-      ? "ZAVRŠIO SI TESTNI KRUG! Možeš odmah ponoviti svih osam pitanja."
+      ? "ZAVRŠIO SI TESTNI KRUG! Testni rezultat: "+testKm.toFixed(3)+" km."
       : "ZAVRŠIO SI SVIH OSAM PITANJA! Hvala na igri, junaku!"
   );
 
@@ -526,20 +586,12 @@ async function nextQuestion(){
 
 async function replayTest(){
   if(!isAdmin) return;
-
-  currentIndex = 0;
   await startGame();
 }
 
-function backToDashboard(){
+async function backToDashboard(){
   clearInterval(timerInterval);
-
-  document.getElementById("answer").classList.remove("hidden");
-  document.getElementById("answer").disabled = false;
-  document.getElementById("submitButton").classList.remove("hidden");
-  document.getElementById("nextButton").classList.add("hidden");
-
-  loadApp();
+  await loadApp();
 }
 
 db.auth.onAuthStateChange((event,session)=>{
