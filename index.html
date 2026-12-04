@@ -37,7 +37,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .skyline{position:absolute;left:0;right:0;bottom:68px;font-size:34px;white-space:nowrap;text-align:center;letter-spacing:10px}
 .road{position:absolute;bottom:0;left:0;right:0;height:59px;background:#414953;border-top:5px solid #d6d6d6}
 .road-markings{position:absolute;bottom:26px;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,#f5bd4f 0 30px,transparent 30px 55px)}
-.vehicle{position:absolute;z-index:3;left:12%;bottom:35px;font-size:42px;filter:drop-shadow(0 3px 3px #222)}
+.vehicle{position:absolute;z-index:3;left:88%;bottom:35px;font-size:42px;filter:drop-shadow(0 3px 3px #222)}
 .journey-scene.drive .vehicle{animation:drive 1.7s cubic-bezier(.2,.8,.2,1) forwards}
 .journey-scene.drive .skyline,.journey-scene.drive .road-markings{animation:scenery 1.7s linear}
 .journey-scene.flight{background:linear-gradient(#3279b7,#b8e0f5 70%,#287ca8 71%,#15577f)}
@@ -49,9 +49,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .city-info>div{background:#26364b;border-radius:12px;padding:12px;min-width:0}
 .city-info strong{display:block;color:#f5bd4f;font-size:17px;margin-top:5px;overflow-wrap:anywhere}
 .city-info span{display:block;color:#a9bbd0;font-size:12px;margin-top:3px}
-@keyframes drive{0%{left:12%;transform:translateY(0)}35%{transform:translateY(-7px)}100%{left:76%;transform:translateY(0)}}
-@keyframes fly{0%{left:12%;transform:translateY(8px)}50%{transform:translateY(-18px)}100%{left:76%;transform:translateY(-4px)}}
-@keyframes scenery{to{transform:translateX(-35px)}}
+@keyframes drive{0%{left:88%;transform:translateY(0)}35%{transform:translateY(-7px)}100%{left:24%;transform:translateY(0)}}
+@keyframes fly{0%{left:88%;transform:translateY(8px)}50%{transform:translateY(-18px)}100%{left:24%;transform:translateY(-4px)}}
+@keyframes scenery{to{transform:translateX(35px)}}
 @keyframes pulse{50%{opacity:.5}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
@@ -206,7 +206,7 @@ function updateJourneyDisplay(vehicleKey,animate=false){
  document.getElementById("gameTotalKm").textContent=formatKm(currentKm);
  document.getElementById("gameProgress").style.width=Math.min(100,currentKm/ROUTE_KM*100)+"%";
  vehicle.textContent=info.emoji;document.getElementById("vehicleName").textContent=info.name;
- vehicle.style.left="12%";scene.classList.remove("drive");
+ vehicle.style.left="88%";scene.classList.remove("drive");
  updateCityLabels(currentKm);
  if(animate){void scene.offsetWidth;scene.classList.add("drive");setTimeout(()=>scene.classList.remove("drive"),1750)}
 }
