@@ -18,6 +18,7 @@ input{width:100%;padding:14px;margin:7px 0;background:#101827;border:1px solid #
 button{width:100%;padding:15px;border:0;border-radius:10px;background:#f5bd4f;color:#101827;font-weight:bold;font-size:15px;margin-top:10px;cursor:pointer}
 button:active{transform:scale(.98)}
 button.secondary{background:#35465b;color:#fff}
+button.danger{background:#713b46;color:#fff}
 button:disabled{opacity:.5;cursor:not-allowed}
 .small{font-size:12px;color:#a9bbd0}
 .hidden{display:none!important}
@@ -37,7 +38,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .skyline{position:absolute;left:0;right:0;bottom:68px;font-size:34px;white-space:nowrap;text-align:center;letter-spacing:10px}
 .road{position:absolute;bottom:0;left:0;right:0;height:59px;background:#414953;border-top:5px solid #d6d6d6}
 .road-markings{position:absolute;bottom:26px;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,#f5bd4f 0 30px,transparent 30px 55px)}
-.vehicle{position:absolute;z-index:3;left:88%;bottom:35px;font-size:42px;filter:drop-shadow(0 3px 3px #222)}
+.vehicle{position:absolute;z-index:3;left:12%;bottom:35px;font-size:42px;filter:drop-shadow(0 3px 3px #222)}
 .journey-scene.drive .vehicle{animation:drive 1.7s cubic-bezier(.2,.8,.2,1) forwards}
 .journey-scene.drive .skyline,.journey-scene.drive .road-markings{animation:scenery 1.7s linear}
 .journey-scene.flight{background:linear-gradient(#3279b7,#b8e0f5 70%,#287ca8 71%,#15577f)}
@@ -49,9 +50,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .city-info>div{background:#26364b;border-radius:12px;padding:12px;min-width:0}
 .city-info strong{display:block;color:#f5bd4f;font-size:17px;margin-top:5px;overflow-wrap:anywhere}
 .city-info span{display:block;color:#a9bbd0;font-size:12px;margin-top:3px}
-@keyframes drive{0%{left:88%;transform:translateY(0)}35%{transform:translateY(-7px)}100%{left:24%;transform:translateY(0)}}
-@keyframes fly{0%{left:88%;transform:translateY(8px)}50%{transform:translateY(-18px)}100%{left:24%;transform:translateY(-4px)}}
-@keyframes scenery{to{transform:translateX(35px)}}
+.review-item{border:1px solid #53647b;border-radius:12px;padding:14px;margin:12px 0;background:#202e42}
+.review-answer{font-size:18px;color:#f5bd4f;font-weight:bold;margin:8px 0;overflow-wrap:anywhere}
+.review-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.review-actions button{margin-top:6px}
+@keyframes drive{0%{left:12%;transform:translateY(0)}35%{transform:translateY(-7px)}100%{left:76%;transform:translateY(0)}}
+@keyframes fly{0%{left:12%;transform:translateY(8px)}50%{transform:translateY(-18px)}100%{left:76%;transform:translateY(-4px)}}
+@keyframes scenery{to{transform:translateX(-35px)}}
 @keyframes pulse{50%{opacity:.5}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
@@ -69,7 +74,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <button class="secondary" onclick="loginUser()">PRIJAVI SE</button>
   <div id="loginMessage" class="notice hidden"></div>
 </section>
-
 <main id="dashboard" class="hidden">
   <header class="center">
     <div class="brand">E DA VAS VIDIM, JUNACI!</div>
@@ -92,9 +96,22 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <button onclick="startGame()">ZAPOČNI DANAŠNJU IGRU</button>
     <p id="adminInfo" class="sub hidden">Testni pokušaji ne utiču na stvarne rezultate i kilometražu.</p>
   </section>
+  <section id="moderationEntry" class="card hidden">
+    <h2>MODERACIJA ODGOVORA</h2>
+    <p class="sub">Pregledaj odgovore igrača koji nisu pronađeni u bazi.</p>
+    <button onclick="openModeration()">OTVORI MODERACIJU</button>
+    <p id="pendingCount" class="small"></p>
+  </section>
   <button class="secondary" onclick="logout()">ODJAVI SE</button>
 </main>
-
+<section id="moderation" class="hidden">
+  <div class="brand">ADMINISTRACIJA</div>
+  <h1>MODERACIJA ODGOVORA</h1>
+  <p class="sub">Odobreni odgovor postaje dio baze. Učestalost unesi prema referentnom istraživanju, a ne prema broju trenutnih igrača.</p>
+  <div id="moderationMessage" class="notice hidden"></div>
+  <div id="reviewList"></div>
+  <button class="secondary" onclick="backToDashboard()">NAZAD NA POČETNI EKRAN</button>
+</section>
 <section id="game" class="hidden">
   <div class="brand">VEŽITE SE, KREĆEMO!</div>
   <div id="adminBadgeGame" class="admin-badge hidden">ADMIN – TEST REŽIM</div>
@@ -127,7 +144,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <button class="secondary" onclick="backToDashboard()">NAZAD NA POČETNI EKRAN</button>
 </section>
 </div>
-
 <script>
 const SUPABASE_URL="https://dciutzylhwvwbwcnhhei.supabase.co";
 const SUPABASE_KEY="sb_publishable_OLRQmrpZOvPek5rBuMwVew_Jd6Dr3OM";
@@ -142,7 +158,7 @@ const vehicleData={
  high_speed_train:{emoji:"🚄",name:"Brzi voz"},airplane:{emoji:"✈️",name:"Avion"}
 };
 function formatKm(v){return Math.round(Number(v)||0).toLocaleString("bs-BA")+" km"}
-function show(id){["login","dashboard","game"].forEach(x=>document.getElementById(x).classList.add("hidden"));document.getElementById(id).classList.remove("hidden")}
+function show(id){["login","dashboard","game","moderation"].forEach(x=>document.getElementById(x).classList.add("hidden"));document.getElementById(id).classList.remove("hidden")}
 function getLocalDate(){const n=new Date();return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`}
 function loginMessage(m){const e=document.getElementById("loginMessage");e.textContent=m;e.classList.remove("hidden")}
 function gameMessage(m,type=""){const e=document.getElementById("gameMessage");e.textContent=m;e.className="notice";if(type)e.classList.add(type)}
@@ -191,6 +207,7 @@ async function loadApp(){
  document.getElementById("adminBadgeDashboard").classList.toggle("hidden",!isAdmin);
  document.getElementById("reviewBadgeDashboard").classList.toggle("hidden",!canReviewAnswers);
  document.getElementById("adminInfo").classList.toggle("hidden",!isAdmin);
+ document.getElementById("moderationEntry").classList.toggle("hidden",!canReviewAnswers);
  const {data,error}=await db.from("player_progress").select("total_km").eq("player_id",user.id).maybeSingle();
  if(error){alert("Greška pri učitavanju kilometraže: "+error.message);return}
  actualKm=Number(data?.total_km||0);
@@ -198,15 +215,55 @@ async function loadApp(){
  document.getElementById("totalKm").textContent=formatKm(actualKm);
  document.getElementById("remaining").textContent="Preostalo do cilja: "+formatKm(Math.max(0,ROUTE_KM-actualKm));
  document.getElementById("dashboardProgress").style.width=Math.min(100,actualKm/ROUTE_KM*100)+"%";
- updateCityLabels(actualKm);show("dashboard");
+ updateCityLabels(actualKm);
+ if(canReviewAnswers)await refreshPendingCount();
+ show("dashboard");
 }
-function updateJourneyDisplay(vehicleKey,animate=false){
+async function refreshPendingCount(){
+ const {data,error}=await db.rpc("get_pending_answer_reviews");
+ if(error){document.getElementById("pendingCount").textContent="Broj odgovora na čekanju trenutno nije dostupan.";return}
+ document.getElementById("pendingCount").textContent="Odgovora na čekanju: "+(data?.length||0);
+}
+async function openModeration(){
+ if(!canReviewAnswers){alert("Nemaš ovlaštenje za moderaciju.");return}
+ show("moderation");
+ const list=document.getElementById("reviewList"),msg=document.getElementById("moderationMessage");
+ list.innerHTML="<p class='sub'>Učitavam odgovore...</p>";msg.classList.add("hidden");
+ const {data,error}=await db.rpc("get_pending_answer_reviews");
+ if(error){list.textContent="Greška pri učitavanju: "+error.message;return}
+ if(!data||!data.length){list.innerHTML="<div class='notice success'>Trenutno nema odgovora na čekanju.</div>";return}
+ list.innerHTML="";
+ data.forEach(item=>{
+  const card=document.createElement("article");card.className="review-item";
+  const player=document.createElement("div");player.className="small";player.textContent="IGRAČ: "+item.player_name;
+  const question=document.createElement("div");question.className="sub";question.textContent="PITANJE: "+item.question_text;
+  const answer=document.createElement("div");answer.className="review-answer";answer.textContent=item.submitted_answer;
+  const date=document.createElement("div");date.className="small";date.textContent="Zaprimljeno: "+new Date(item.submitted_at).toLocaleString("bs-BA");
+  const freq=document.createElement("input");freq.type="number";freq.min="0";freq.max="100";freq.step="0.01";freq.placeholder="Referentna učestalost (%)";
+  const help=document.createElement("div");help.className="small";help.textContent="Unesi procenat iz referentnog istraživanja. 0% znači da niko nije naveo odgovor, 100% da su ga naveli svi.";
+  const actions=document.createElement("div");actions.className="review-actions";
+  const approve=document.createElement("button");approve.textContent="ODOBRI";approve.onclick=()=>reviewAnswer(item.submission_id,"approve",freq.value,approve,card);
+  const reject=document.createElement("button");reject.className="danger";reject.textContent="ODBIJ";reject.onclick=()=>reviewAnswer(item.submission_id,"reject",null,reject,card);
+  actions.append(approve,reject);card.append(player,question,answer,date,freq,help,actions);list.append(card);
+ });
+}
+async function reviewAnswer(id,decision,frequency,button,card){
+ if(decision==="approve"&&(frequency===""||Number(frequency)<0||Number(frequency)>100)){alert("Unesi referentnu učestalost od 0 do 100%.");return}
+ button.disabled=true;
+ const {data,error}=await db.rpc("review_answer_submission",{p_submission_id:id,p_decision:decision,p_reference_frequency:decision==="approve"?Number(frequency):null});
+ if(error){button.disabled=false;alert("Greška: "+error.message);return}
+ card.remove();
+ const msg=document.getElementById("moderationMessage");msg.textContent=data?.message||"Odluka je sačuvana.";msg.className="notice success";msg.classList.remove("hidden");
+ if(!document.querySelector(".review-item"))document.getElementById("reviewList").innerHTML="<div class='notice success'>Nema više odgovora na čekanju.</div>";
+ await refreshPendingCount();
+}
+async function updateJourneyDisplay(vehicleKey,animate=false){
  const info=vehicleData[vehicleKey]||vehicleData.walk,vehicle=document.getElementById("vehicle"),scene=document.getElementById("journeyScene");
  currentKm=isAdmin?testKm:actualKm;
  document.getElementById("gameTotalKm").textContent=formatKm(currentKm);
  document.getElementById("gameProgress").style.width=Math.min(100,currentKm/ROUTE_KM*100)+"%";
  vehicle.textContent=info.emoji;document.getElementById("vehicleName").textContent=info.name;
- vehicle.style.left="88%";scene.classList.remove("drive");
+ vehicle.style.left="12%";scene.classList.remove("drive");
  updateCityLabels(currentKm);
  if(animate){void scene.offsetWidth;scene.classList.add("drive");setTimeout(()=>scene.classList.remove("drive"),1750)}
 }
