@@ -54,6 +54,18 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .review-answer{font-size:18px;color:#f5bd4f;font-weight:bold;margin:8px 0;overflow-wrap:anywhere}
 .review-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .review-actions button{margin-top:6px}
+.knowledge-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.knowledge-stat{background:#26364b;border-radius:12px;padding:12px 8px;text-align:center;min-width:0}
+.knowledge-stat strong{display:block;color:#f5bd4f;font-size:23px;margin-bottom:4px}
+.knowledge-stat span{display:block;color:#a9bbd0;font-size:11px;line-height:1.3}
+.knowledge-row{background:#202e42;border:1px solid #35465b;border-radius:12px;padding:13px;margin:10px 0}
+.knowledge-row-head{display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:bold}
+.knowledge-row-head span:first-child{overflow-wrap:anywhere}
+.knowledge-row-head span:last-child{color:#f5bd4f;white-space:nowrap}
+.knowledge-track{height:8px;background:#35465b;border-radius:20px;overflow:hidden;margin:10px 0 6px}
+.knowledge-fill{height:100%;background:linear-gradient(90deg,#d99b2b,#f5bd4f);border-radius:20px}
+.knowledge-meta{font-size:11px;color:#a9bbd0;line-height:1.5}
+.knowledge-empty{padding:18px;background:#26364b;border-radius:12px;color:#a9bbd0;line-height:1.6;text-align:center}
 @keyframes drive{0%{left:12%;transform:translateY(0)}35%{transform:translateY(-7px)}100%{left:76%;transform:translateY(0)}}
 @keyframes fly{0%{left:12%;transform:translateY(8px)}50%{transform:translateY(-18px)}100%{left:76%;transform:translateY(-4px)}}
 @keyframes scenery{to{transform:translateX(-35px)}}
@@ -96,6 +108,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <button onclick="startGame()">ZAPOČNI DANAŠNJU IGRU</button>
     <p id="adminInfo" class="sub hidden">Testni pokušaji ne utiču na stvarne rezultate i kilometražu.</p>
   </section>
+  <section class="card">
+    <h2>MOJ SVIJET ZNANJA</h2>
+    <p class="sub">Pogledaj koje oblasti si već istraživao kroz prihvaćene odgovore. Ovo nije test znanja niti rang-lista — samo tvoja mapa istraživanja.</p>
+    <button onclick="openKnowledgeMap()">ISTRAŽI SVOJU MAPU</button>
+  </section>
   <section id="moderationEntry" class="card hidden">
     <h2>MODERACIJA ODGOVORA</h2>
     <p class="sub">Pregledaj odgovore igrača koji nisu pronađeni u bazi.</p>
@@ -110,6 +127,22 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <p class="sub">Odobreni odgovor postaje dio baze. Učestalost unesi prema referentnom istraživanju, a ne prema broju trenutnih igrača.</p>
   <div id="moderationMessage" class="notice hidden"></div>
   <div id="reviewList"></div>
+  <button class="secondary" onclick="backToDashboard()">NAZAD NA POČETNI EKRAN</button>
+</section>
+<section id="knowledge" class="hidden">
+  <div class="brand">TVOJ LIČNI PROFIL</div>
+  <h1>MOJ SVIJET ZNANJA</h1>
+  <p class="sub">Svaka oblast se širi kroz odgovore koje je sistem prihvatio. Dužina trake prikazuje broj tvojih prihvaćenih odgovora u odnosu na tvoju najistraženiju oblast — ne procenat znanja.</p>
+  <div class="card">
+    <div class="knowledge-stats">
+      <div class="knowledge-stat"><strong id="knowledgeAccepted">0</strong><span>prihvaćenih odgovora</span></div>
+      <div class="knowledge-stat"><strong id="knowledgeUnique">0</strong><span>različitih odgovora*</span></div>
+      <div class="knowledge-stat"><strong id="knowledgeCategories">0</strong><span>istraženih oblasti</span></div>
+    </div>
+    <p class="small">*Zbir različitih odgovora po oblastima; isti odgovor u dvije oblasti može se brojati dva puta.</p>
+    <div id="knowledgeList"></div>
+    <div id="knowledgeMessage" class="notice hidden"></div>
+  </div>
   <button class="secondary" onclick="backToDashboard()">NAZAD NA POČETNI EKRAN</button>
 </section>
 <section id="game" class="hidden">
@@ -158,7 +191,7 @@ const vehicleData={
  high_speed_train:{emoji:"🚄",name:"Brzi voz"},airplane:{emoji:"✈️",name:"Avion"}
 };
 function formatKm(v){return Math.round(Number(v)||0).toLocaleString("bs-BA")+" km"}
-function show(id){["login","dashboard","game","moderation"].forEach(x=>document.getElementById(x).classList.add("hidden"));document.getElementById(id).classList.remove("hidden")}
+function show(id){["login","dashboard","game","moderation","knowledge"].forEach(x=>document.getElementById(x).classList.add("hidden"));document.getElementById(id).classList.remove("hidden")}
 function getLocalDate(){const n=new Date();return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`}
 function loginMessage(m){const e=document.getElementById("loginMessage");e.textContent=m;e.classList.remove("hidden")}
 function gameMessage(m,type=""){const e=document.getElementById("gameMessage");e.textContent=m;e.className="notice";if(type)e.classList.add(type)}
@@ -256,6 +289,44 @@ async function reviewAnswer(id,decision,frequency,button,card){
  const msg=document.getElementById("moderationMessage");msg.textContent=data?.message||"Odluka je sačuvana.";msg.className="notice success";msg.classList.remove("hidden");
  if(!document.querySelector(".review-item"))document.getElementById("reviewList").innerHTML="<div class='notice success'>Nema više odgovora na čekanju.</div>";
  await refreshPendingCount();
+}
+async function openKnowledgeMap(){
+ if(!currentUser){show("login");return}
+ show("knowledge");
+ const list=document.getElementById("knowledgeList"),message=document.getElementById("knowledgeMessage");
+ list.innerHTML="<div class='knowledge-empty'>Učitavam tvoju mapu znanja...</div>";message.classList.add("hidden");
+ document.getElementById("knowledgeAccepted").textContent="—";
+ document.getElementById("knowledgeUnique").textContent="—";
+ document.getElementById("knowledgeCategories").textContent="—";
+ const {data,error}=await db.rpc("get_my_knowledge_map");
+ if(error){list.innerHTML="";message.textContent="Nismo uspjeli učitati mapu: "+error.message;message.className="notice pending";message.classList.remove("hidden");return}
+ const rows=Array.isArray(data)?data:[];
+ const accepted=rows.reduce((sum,row)=>sum+(Number(row.accepted_answers)||0),0);
+ const unique=rows.reduce((sum,row)=>sum+(Number(row.unique_answers)||0),0);
+ document.getElementById("knowledgeAccepted").textContent=accepted.toLocaleString("bs-BA");
+ document.getElementById("knowledgeUnique").textContent=unique.toLocaleString("bs-BA");
+ document.getElementById("knowledgeCategories").textContent=rows.length.toLocaleString("bs-BA");
+ list.innerHTML="";
+ if(!rows.length){
+  const empty=document.createElement("div");empty.className="knowledge-empty";
+  empty.textContent="Tvoja mapa je još prazna. Kada budeš igrao i imao prihvaćene odgovore, ovdje će se početi otkrivati oblasti koje istražuješ.";
+  list.append(empty);return;
+ }
+ const max=Math.max(...rows.map(row=>Number(row.accepted_answers)||0),1);
+ rows.forEach(row=>{
+  const count=Number(row.accepted_answers)||0,distinct=Number(row.unique_answers)||0;
+  const card=document.createElement("article");card.className="knowledge-row";
+  const head=document.createElement("div");head.className="knowledge-row-head";
+  const category=document.createElement("span");category.textContent=row.category||"Ostalo";
+  const total=document.createElement("span");total.textContent=count.toLocaleString("bs-BA");
+  head.append(category,total);
+  const track=document.createElement("div");track.className="knowledge-track";
+  const fill=document.createElement("div");fill.className="knowledge-fill";fill.style.width=Math.max(3,count/max*100)+"%";track.append(fill);
+  const meta=document.createElement("div");meta.className="knowledge-meta";
+  const last=row.last_activity?new Date(row.last_activity).toLocaleDateString("bs-BA"):"—";
+  meta.textContent=distinct.toLocaleString("bs-BA")+" različitih odgovora · posljednja aktivnost: "+last;
+  card.append(head,track,meta);list.append(card);
+ });
 }
 async function updateJourneyDisplay(vehicleKey,animate=false){
  const info=vehicleData[vehicleKey]||vehicleData.walk,vehicle=document.getElementById("vehicle"),scene=document.getElementById("journeyScene");
